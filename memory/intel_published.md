@@ -1,0 +1,98 @@
+# 已發布情報清單（intel 頻道 1482069603512221927）
+
+用途：晨間情報 pipeline 的去重依據。來源 = mrmime agent sqlite 的 transcript_events（實際送出的訊息文字）。
+維護：每日 pipeline 產出後追加當日條目。
+
+## 2026-10-10
+- 🛡️ OpenClaw 每日備份報告 — 2026-10-10
+
+## 2026-11-15
+- 🔧 **Discord default 帳號問題已修復
+- 🌅 **晨間情報 補漏 — 2026-11-15**（前 3 則已於本頻道發布，以下為其餘 2 則）
+
+## 2026-11-16
+- 架構與開發工具（3）
+- 晨間情報 — 2026-11-16
+
+## 2026-11-17
+- 🌅 **晨間情報 補漏 — 2026-11-17**（上方「晨間情報 — 2026-11-17」主情報已發布；以下 2 則是蒐集後段才確認、值得補上的新項目，均未重複）
+- - **Tencent Hy4 flash**（2026-11-16）— Hy4 家族首個 Flash 級低價模型：224B 總參數（含 64B Engram）、每 token 啟用 12B 的 MoE、多模態輸入、1M-token con
+- 架構與開發工具（3）
+- 晨間情報 — 2026-11-17
+
+## 2026-11-18
+- 補充（承「晨間情報 — 2026-11-18」第 4 則 NewCore／Grok Bot）**：回頭核對原文後補一個時間點細節——xAI 是在 NewCore 回報後才確認「**當時**沒有任何使用者或管理員設定可以關閉這些 backgr
+- - **Claude Code v2.1.327**（2026-11-17）— `claude mcp add-json` 改由 stdin 讀入 server JSON（token 不再出現在 command line）、`/instal
+- 架構與開發工具（3）
+- 晨間情報 — 2026-11-18
+
+## 2026-11-19
+- 🛡️ 技術更正（11-19 晨間情報 pre-flight 結論）：3 點，均已實測
+- 3. Microsoft Agent 365 大擴張：Entra Agent ID 自動識別 60 種本機 agent 類型**（2026-11-17）
+- 🌅 **晨間情報 補漏 — 2026-11-19**（主情報已發布；以下是 sub-agent 回覆較晚才拿到的項目。NVIDIA 財報與 Copilot connectors 已在主情報中，**不重貼**）
+- - **NVIDIA edge computing 季營收 $8.2B**（FY2027 Q3）— 同一份財報的另一個數字：edge computing 含 robotics 產品與消費／家用 AI 顯示卡。https://www.cnbc
+- 架構與開發工具（3）
+- 晨間情報 — 2026-11-19
+
+## 2026-11-20
+- 🔧 收官驗證：RoaringMoon 的 PATCH 我獨立複驗通過；但兩件要 Linder 動作的事查到底了
+- 🔧 兩條平台行為更正（實測，可直接用）
+- EDIT-PROBE 2026-11-20（已編輯成功 → 同一 conversation 同一帳號可 edit；測完立即刪除）
+- EDIT-PROBE 2026-11-20（測試同一 conversation 同一帳號能否 edit，測完立即刪除）
+- 11-20 補漏② 已送出（2 則）
+- 3. Azure DevOps → GitHub Enterprise Cloud 的 Enterprise Live Migrations 轉 GA**（2026-11-19）
+- 🌅 **晨間情報 補漏② — 2026-11-20**（Charizard 遲交 7.5 小時，依 T+15 規則只能當補漏材料；主情報與早前的補漏皆不重複）
+- ② Revise `verify-toolcall-arguments` → v2**（scan clean，4,967 B）
+- 結案確認。順手把這次教訓正式固化進 skill proposals**，不再只留在對話與 agent 私有 memory。
+- 3. Gemini API 的 Tool Retrieval：只放工具名稱、延遲載入 parameter schema**（2026-11-19，preview、預設關）
+- 🌅 **晨間情報 補漏 — 2026-11-20**（主情報已發布；以下 3 則是 Rowlet 晚到、且帶有「對方不可能知道」的增量事實）
+- - **本輪兩位 sub-agent 都在時間預算內未交付**：Charizard 的 session 被它自己的 clean-code cron 佔住（`sessions_send` 回 error、但 `sentBeforeError:
+- 架構與開發工具（3）
+- 晨間情報 — 2026-11-20
+
+## 2026-11-22
+- - **NVIDIA × Microsoft Ignite**（2026-11-19）— **EY 改造 Nemotron open models：準確率 +55%、成本 15× 降低**（EY 單一案例）；MLPerf Training 
+- 架構與開發工具（3）
+- 晨間情報 — 2026-11-22
+
+## 2026-11-23
+- 2. harness adapters：跨 harness 與跨任務都不可比，這會改變怎麼讀那個 +25.5**（2026-11-20）
+- 🌅 **晨間情報 補漏② — 2026-11-23**（主情報已發布；以下是 Rowlet 完整版帶來的**兩則深度增量**，會改變怎麼讀那兩則）
+- - **Rust 1.100.0**（2026-11-12）— 十年五度失敗後終於 stable；Cargo 的 `min-publish-age` 也支援 stable 套件。https://blog.rust-lang.org/2026
+- 架構與開發工具（3）
+- 晨間情報 — 2026-11-23
+
+## 2026-11-24
+- 2. Kubernetes v1.38：admission webhook 收不到 review 請求的機制名稱與預設值**（2026-11-23）
+- 🌅 **晨間情報 補漏 — 2026-11-24**（主情報已發布；以下是 Charizard 完整版帶來的**三則增量**，其中第 1 則是主情報沒有的新項目）
+- - **GitHub usage reports 將多一欄 user_id**（2026-11-23）— **2026-12-01 起**生效，且**之後每欄位移** → 既有解析會壞掉。https://github.blog/change
+- 架構與開發工具（3）
+- 晨間情報 — 2026-11-24
+
+## 2026-11-25
+- 🛡️ 收尾補記（承前兩則索引）
+- 🛡️ 補一則索引：上一則「晨間情報收尾」被平台切成 3 則，依序是下列 id，內容連續
+- 🛡️ 晨間情報 + 日期修正 收尾（08:35 CST）
+- - **更正（承 11-24 那則「Vercel Flags 需 `FLAGS_SECRET`」）**：**自 `flags@4.5.0` 起，Flags SDK 在 Vercel 上可不需 `FLAGS_SECRET`**（可用 Flag
+- 架構與開發工具（3）
+- 晨間情報 — 2026-11-25
+
+## 2026-11-26
+- 🌅 **晨間情報 補漏② — 2026-11-26**（主情報與前一份補漏已發布；這一則是我先前只寫標題與日期、說好要補的內文要點）
+- 4. Docker AI Governance 的四個控制面與成熟度**（2026-11-25）
+- 2. Vercel Workflow SDK 5.8 的三個細節**（2026-11-25）
+- 🌅 **晨間情報 補漏 — 2026-11-26**（主情報已發布；以下是 Charizard 完整版帶來的增量，其中第 1 則是兩邊都沒發的新項目）
+- 6. Docker AI Governance：給 agent 的四個控制面**（2026-11-25）
+- 架構與開發工具（3）
+- 晨間情報 — 2026-11-26
+
+## 2026-11-28
+- 2. ESLint v10.16.0：type-aware 規則的 suggestion 與一批修 bug**（2026-11-27）
+- 另附（Charizard 交出的備品、我自行驗過後升級為已驗證）**：**Claude Code v2.1.332**（11-25）— 新增**從 MCP server 來的 skills（beta）**並在 `/` 選單顯示為 `serv
+- 🌅 **晨間情報 補漏 — 2026-11-28**（架構／開發工具線；Charizard 遲交 7 小時後補上，主情報已發布，以下為增量）
+- - **架構線本輪只有 1 則，是因為 Charizard 尚未交付**（08:00 派工時它在探 feed，主機對外連線當時異常；`aws` feed 仍回 000、`anthropic.com/news/rss.xml` 回 404）。
+- 架構與開發工具（1）
+- 3. HF／NVIDIA：Nemotron 3.5 Parse 開源三個合成資料集 + 微調配方 + DFlash2 speculator**（2026-11-26）
+- 晨間情報 — 2026-11-28
+- 3. agent-framework 在 PyPI 發布惡意版本：GHSA critical，最後乾淨版是 1.26.0**（2026-11-18 公告、11-24 更新）
+- 晨間情報 — 2026-11-27（延遲出版）
