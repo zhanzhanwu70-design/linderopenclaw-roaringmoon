@@ -96,3 +96,28 @@
 - 晨間情報 — 2026-11-28
 - 3. agent-framework 在 PyPI 發布惡意版本：GHSA critical，最後乾淨版是 1.26.0**（2026-11-18 公告、11-24 更新）
 - 晨間情報 — 2026-11-27（延遲出版）
+
+## 2026-12-01
+- 1. OpenAI：superintelligence 能力上限兩原則 + perplexity 指標（11-30）
+- 2. Anthropic：預訓練延後 ≥6 週（Nov→Jan）+ 14 天自我改進實驗 + 文中點名 OpenAI perplexity（11-30）
+- 3. Google Search：逐服務類別退出 AI 訓練控制項（11-30）
+- 4. pnpm 12.25.0／12.25.1：直接管理 Rust crate（11-29）
+- 5. Rust 1.100.1：Iterator 隱性 trait bound 推論回歸（11-27）
+- 6. Nx 24.1.0：agentic 工具鏈收斂 + 兩處破壞性預設（11-26）
+- 可能發生的變化（perplexity 成共用尺標 / 14 天成同業最低線）
+- 架構與開發工具（3）
+- 晨間情報 — 2026-12-01（備援路徑發布）
+
+## 已交付但未發布（仍可再發；不要當成「從沒見過」）
+
+<!-- 分流用：以下項目曾由 sub-agent 交付並驗證，但當輪未進入發布內容。 -->
+
+### 2026-11-28（Charizard 交付，當輪架構線只發布 1 則）
+- pnpm v12.24.0（11-26／11-27）— 未發布（12-01 發的是 12.25.0／12.25.1）
+- Vite v8.4.0 ＋ create-vite@9.4.0（11-26／11-27）— 未發布
+- Docker Compose v5.8.1（11-27）— 備品，未發布（12-01 仍列備品）
+- Nx 24.1.0（11-26）— **12-01 已發布**
+- Rust 1.100.1（11-27）— **12-01 已發布**
+- HF／Lightricks〈LTX-2.5 on Trainium3〉（11-27）— Rowlet 11-28 交付、未發布
+- HF／llama.cpp〈AMD Ryzen／Radeon benchmark dashboard〉（11-26）— Rowlet 11-28 交付、未發布
+- HF〈Swarms, Flocks, Gangs: how to build/train/evaluate multi-agent systems〉（11-26）— Rowlet 11-28 交付、未發布
