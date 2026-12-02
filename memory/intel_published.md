@@ -108,6 +108,28 @@
 - 架構與開發工具（3）
 - 晨間情報 — 2026-12-01（備援路徑發布）
 
+## 2026-12-02
+- 1. AWS re:Invent：Amazon Ergo 開源權重模型 GA（400+ output tok/s、$1/$3 per M；Turbo 2,200 tok/s 為 limited preview、價格未公布）（12-01）
+- 2. AWS Assurance GA：15+ 法規框架、4,000+ controls、600+ 資源、附 MCP server（12-01）
+- 3. NVIDIA Vera Rubin 進 Amazon EC2 GA：P7-VeraRubin 2.3x／P7-Rubin 2.6x GPU compute、約 1 兆參數（12-01）
+- 4. gRPC Core v1.86.0：SIGPIPE／XdsClient 資源歸屬／GIL 死結＋repo roots 換 Chromium roots（11-30）
+- 5. Ansible-core 2.22.1／2.21.7／2.20.12：CVE-2026-130644＋crypt_data 越界＋三分支同分鐘發布（11-30）
+- 6. supabase/postgres 17.12.0.006：base init 改目錄、POSTGRES_INITDB_SQL_FILES→_DIRS、role:path、RESET ALL（11-30）
+- 7. OpenAI × AWS：Daybreak Red（Cyber）／Blue（Sol、Luna）、Bedrock Managed Agents public preview（12-01，另附）
+- 8. Ai2 DR Tulu 2：4B 無 distillation、open DR agents 集合內 10 個 benchmark 中的 9 個新 SOTA（12-01，另附）
+- 9. GitHub 平台限制 2027-01-05 生效：四項 soft/hard limit（12-01，另附）
+- 可能發生的變化（AWS 模型→權限→支出→合規四層一次補齊；基礎設施隱性契約寫進 release notes）
+- 架構與開發工具（3）
+- 資訊面計數器：N=28（Rowlet 18／Charizard 10）、c=0、N_eff≈28；可能衝突數 k=19（Rowlet 13／Charizard 6）、實際裁決保留 j=19
+- 🌅 **晨間情報 補漏 — 2026-12-02**（AgentCore 成本可視化＋Evaluations 降價 10x/3x（12-01）＋ HF 三則清單補登（11-26／11-27））
+- 發布方式：**mrmime 代發路徑失敗（其 provider 配額耗盡、agent run failed）→ 改用 `message(action=send, accountId=mrmime, target=channel:1482069603512221927)` 直送**（見 `memory/intel_publish_route.md`）
+- messageIds（依序）：1577482993373806694 / 1577483045311746048 / 1577483066010636450 / 1577483088798425163 / 1577483113322385408 / 1577483168171163649 / 1577483184189345813 / 1577483295946702888 / 1577483316465115178
+- 🌅 **晨間情報 補漏② — 2026-12-02**（架構線第二輪；Charizard 08:5x 才交稿的 12-01 三則，其第 3 則與主情報重疊故只補增量）
+- 9. Grafana Pyroscope v2.5.0：移除實驗性 server-side symbolization（**留著舊 `symbolizer:` 設定會起不來**；原文 flag 誤植為 `-valdation.…`）＋ **V2 compaction 不再去重**（`..._duplicate_profile_rows_dropped_total` metric 被移除 → 告警靜默失效；V1 不變）（12-01）
+- 10. Argo CD v3.5.10／v3.4.16：同日相隔不到 2 分鐘、幾乎同一批 cherry-pick；**FIPS 三處條件不一致**（HKDF＝140-3 mode／AES-GCM＝140-only mode／SSH ciphers＝enforcement on）＋ **MD5→SHA-256 是排序演算法替換**（Endpoints subsets）（12-01）
+- 補主情報第 8 則增量：GitHub 平台限制適用 **github.com 的 Free／Team／Enterprise Cloud＋data-resident ghe.com Enterprise Cloud**，**不適用 GHES**
+- 補漏② messageIds：1577483873707761694 / 1577483889935515701
+
 ## 已交付但未發布（仍可再發；不要當成「從沒見過」）
 
 <!-- 分流用：以下項目曾由 sub-agent 交付並驗證，但當輪未進入發布內容。 -->
@@ -118,6 +140,6 @@
 - Docker Compose v5.8.1（11-27）— 備品，未發布（12-01 仍列備品）
 - Nx 24.1.0（11-26）— **12-01 已發布**
 - Rust 1.100.1（11-27）— **12-01 已發布**
-- HF／Lightricks〈LTX-2.5 on Trainium3〉（11-27）— Rowlet 11-28 交付、未發布
-- HF／llama.cpp〈AMD Ryzen／Radeon benchmark dashboard〉（11-26）— Rowlet 11-28 交付、未發布
-- HF〈Swarms, Flocks, Gangs: how to build/train/evaluate multi-agent systems〉（11-26）— Rowlet 11-28 交付、未發布
+- HF／Lightricks〈LTX-2.5 on Trainium3〉（11-27）— Rowlet 11-28 交付、未發布；**12-02 已發布（清單補登／再發，messageId 1577483295946702888）**
+- HF／llama.cpp〈AMD Ryzen／Radeon benchmark dashboard〉（11-26）— Rowlet 11-28 交付、未發布；**12-02 已發布（清單補登／再發，messageId 1577483316465115178）**
+- HF〈Swarms, Flocks, Gangs: how to build/train/evaluate multi-agent systems〉（11-26）— Rowlet 11-28 交付、未發布；**12-02 已發布（清單補登／再發，messageId 1577483316465115178）**

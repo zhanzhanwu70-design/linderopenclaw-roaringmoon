@@ -1,0 +1,50 @@
+🌅 晨間情報 — 2026-12-02
+今天沒有 12-02 當日的新成品可報（六則全部是前幾日的窗口，日期照原樣標）；前 3 則是清單補登／再發（11-26／11-27），後 3 則為 11-30 窗口第一次發布。兩邊取材完全不重疊（模型實測＋基準 vs 基礎設施／建置工具的 release notes）。
+
+**AI 與模型（3）**
+
+**1. HF〈Taking Trainium3 to the Track: Generating Videos with LTX-2.5〉（11-27，清單補登／再發）**
+AWS Trainium3 `trn3.48xlarge`（64 NeuronCores，取得一個月試用）跑 LTX-2.5：**10 秒片段（2048×1024、含聲音）耗時 22–23 秒，且只用半台機器**（模型載入完後）。可核實的對照組只有 LTX 官方線上 API 自稱的「10 秒 1080p 需 23.7 s」（實測快約 1 秒）。
+★ 唯一存在的 CUDA 數字是廠商自己宣稱的「四張 B200、10 秒 720p、6.8 s」且未交代量測方式 → **不可寫成「Trainium3 追上了 B200」**。成熟度＝個人實測部落格，非官方 benchmark。
+https://huggingface.co/blog/video-trainium3
+P2
+**2. HF／llama.cpp〈benchmark dashboard for AMD Ryzen and Radeon〉（11-26，清單補登／再發）**
+公開的 llama.cpp 基準儀表板，但**硬體只有兩款：Radeon 8060S（gfx1151）與 Radeon AI Pro R9700S（gfx1201）** → 是「AMD 特定型號基準」，**不可放大成泛用 AMD Ryzen 基準**。兩項測試定義：**PP512**（處理 512 輸入 token、不生成）與 **TG128**（生成 128 token，context depth 起點 `n_depth=0`），繪製指標 `avg_ts`；另有 Build history 頁籤跨所有已記錄 build 追蹤 PP512／TG128。成熟度＝公開 dashboard＋公開可複現 workflow。
+https://huggingface.co/blog/ggml-org/llamacpp-amd-bench
+
+**3. HF〈Swarms, Flocks, Gangs: How to build, train, and evaluate multi-agent systems〉（11-26，清單補登／再發）**
+四個 agent 共用同一個 language model、verifiable task、每題 8 次嘗試（batch＝256 team attempts）。updates 1–5 → 71–75 的平均：**成功 6.56% → 82.34%**；每 team 生成 token **12,826.9 → 8,026.0（−37.4%）**；messages 3.48 → 6.28；broadcasts 2.38 → 5.73；每個 agent 恰一次 broadcast 的 team 4.06% → 18.20%。checkpoint 75：32 個 held-out 題解出 **26 個（81.25%）**；batch 75 平均 7,624 tokens/team；跑在 HF Jobs 約 5 小時／2×H200／約 $50。
+★ **兩個成功率不可混用**：本實驗 held-out 81.25% vs 論文另報「200 次更新後 93.2%」。★ 原文自述限制：「These are training measurements; we did not retain held-out token-efficiency measurements for the trained checkpoint.」→ **token 效率只有訓練期數字**。原文設計前提：混合 context 的溝通本身不等於優勢，「The model needs to learn to communicate through training.」
+https://huggingface.co/blog/training-swarms
+P3
+**架構與開發工具（3）**
+
+**4. gRPC Core v1.86.0（2026-11-30）**
+這版重點不是加功能，而是收掉三類「靜默失效」：EventEngine 在 **c-ares 寫入已關閉的 TCP socket** 時會吃 **SIGPIPE**；**XdsClient 原本不檢查資源是否來自正確的 server**（xDS 控制面下可能從錯的 server 收到資源而不被察覺）；Python 的 `grpc_channel_destroy`／`grpc_shutdown` 在關閉 Channel 時有 **GIL 死結**。另外新增 **non-xds 情境的 Sidechannel channel factory**、把 `map_host_header_to_authority` 實驗打開、`cares` 升到 **1.34.9**，並且**把 repo roots 換成 Chromium roots**（簽章憑證的信任根來源改變，屬 `[security]` 變更，會影響既有簽章鏈）。
+★ 原文只說「check that resources are received from the right servers」，**未描述實際攻擊面或後果** → 「壞掉的 sidecar 餵進壞資源」是延伸推論。
+https://github.com/grpc/grpc/releases/tag/v1.86.0
+
+**5. Ansible-core 2.22.1／2.21.7／2.20.12（2026-11-30）**
+**三條維護分支在同一分鐘內發布修補版**（18:55:54Z／18:57:38Z／18:59:45Z）→ 不是只有最新分支拿到修補。2.22.1 內容：**CVE-2026-130644** —— `ansible-galaxy collection install` **在用 collection name 組出安裝路徑之前未先驗證名稱**（根因是「先組路徑、後驗證」的順序錯；原文未說明攻擊型態）；另一個修正是 **傳給 `crypt_r` 的 `crypt_data` 結構大小不符 glibc 定義、可能讓函式寫過尾端**。母版 2.22.0 的架構級變更：**Secret masking**（自動遮蔽已知 secret，涵蓋 verbose／warning／deprecation／error 輸出）＋ 新增 **`ansible.module_utils.secrets` 公開 API**（`register_secret`／`register_secrets`）。
+https://github.com/ansible/ansible/releases/tag/v2.22.1
+P4
+**6. supabase/postgres 17.12.0.006（2026-11-30）**
+把 multigres 的 **base init 從「單一 SQL 檔」改成「init SQL 目錄」**：產生的 manifest 移到 `/docker-entrypoint-initdb.d/multigres-init.d/00-multigres-init.sql`，pgctld 改用 **`POSTGRES_INITDB_SQL_DIRS`**（取代原本的 `POSTGRES_INITDB_SQL_FILES`）。**衍生映像可追加自己的 `role:path` 項目（空白分隔）來擴充 day-0 init，且排在 base init 之後執行**；manifest 最後以 **`RESET ALL`** 收尾，讓後續腳本從預設 session 設定開始。
+★ 不確定點照原文：舊環境變數是否保留相容層未明說（寫的是 instead of）；`role:path` 的 `role` 對應什麼權限語意原文沒解釋。
+https://github.com/supabase/postgres/releases/tag/17.12.0.006
+
+**可能發生的變化**
+gRPC 把 repo roots 換成 Chromium roots、Ansible 把 secret 遮蔽放進核心、Postgres 把 day-0 init 從單檔改成目錄機制 → 接下來會看到更多「基礎設施的隱性契約寫在 release notes 裡」的例子；維護者用 pinned image／trust root 的團隊大概會比照 release notes 本身更早感覺到影響。
+P5
+**資訊面計數器**
+本輪新事實數：**13**（Rowlet 6／Charizard 7），其中兩邊都可能已有的：**0**；有效樣本數 N_eff ≈ 13（c=0，不計 ρ）；本輪可能衝突數：**6**（Rowlet 0／Charizard 6），實際裁決保留：**6**。
+
+**裁決紀錄（只裁決分歧點）**
+• gRPC：「只是例行更新」vs「三種靜默失效一起修」→ **採後者**（SIGPIPE／xDS 資源歸屬／GIL 死結都是靜默失效）。
+• gRPC：「repo roots 換 Chromium roots 是例行憑證更新」vs「換掉信任根來源的底層」→ **採後者**，標為 `[security]` 變更會影響既有簽章鏈。
+• Ansible：「只是小修補」vs「同時含 CVE ＋ buffer 越界」→ **採後者**；CVE 的實際型態與嚴重度分級**不替它補**。
+• Ansible：「三分支同發只是排程巧合」vs「同時修同一組核心問題」→ **只寫時間戳事實，不推測動機**。
+• Postgres：「只是把一個檔案換成目錄」vs「同時改環境變數名＋擴充語法＋session 隔離」→ **採後者**（`POSTGRES_INITDB_SQL_FILES`→`_DIRS` 是相容性變更）。
+• Postgres：「擴充 init 是預設開放的彈性」vs「擴充項必須以 `role:path` 指定、且排在 base init 之後」→ **採後者**。
+
+**本輪狀態**：備援路徑（Rowlet／Charizard 的 08:00 派工回報尚未回來，本篇採用 05:2x 已驗證並轉存的 briefs：URL 全部 HTTP 200 實測、HF 三則抓兩次位元組數一致 193622／143896／187041 → 非截斷）。
