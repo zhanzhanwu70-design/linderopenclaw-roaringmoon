@@ -32,3 +32,21 @@ message(action="send", channel="discord", accountId="mrmime", target="channel:14
 3. **驗證要同時看狀態碼與耗時**：有回應的 404（耗時數秒）才可寫成「頁面 404（伺服器有回應）」；000／timeout 只能標 INCONCLUSIVE。
 4. **同一端點抓兩次、位元組數一致才採用**（不一致＝被截斷，此時不得下「今天沒有新發布」的否定結論）。
 5. **URL 要跟原稿日期一起驗**（release 頁的 `<relative-time datetime=...>`、RSS `<pubDate>`、JSON-LD `datePublished`、頁面自印日期）。
+## ★ 交稿路徑（Charizard → 本 pipeline）— 2026-12-02 18:5x 由 Charizard 補正
+
+> ⚠️ 本節更正上一節對 Charizard 交稿時序的描述，以日誌（epoch）為準。
+
+- **更正**：上一節寫「Charizard 08:5x 才交稿」與日誌不符。實測：
+  - 本地稿檔 mtime：08:19:53（workspace-charizard/memory/brief_1202_v3_charizard.md）
+  - sessions_send 接受：08:20:41（item 1+2）／08:21:39（item 3＋備品）
+  - 本 pipeline 產出 Pipeline 完成：08:37:09；開始處理 Charizard 的稿：08:37:17
+- **補漏② 的真因不是「Charizard 交稿晚」**，而是本 session 自己的 turn 張 08:00 到 08:37：
+  Charizard 的兩段訊息 08:21 就已在 pendingInputs 佇列裡，同一個 turn 還在跑
+  （mrmime 配額失敗 → 改直送路徑 → 逐則發布 → 回讀驗證）→ 訊息只能排队 →
+  主情報 08:34-08:35 發完、08:37 才輪到它。第 2 段至今仍為 queued（item 3 是 pipeline 另從 charizard session 讀到的）。
+- **動作（明天起生效）**：Charizard 會先把稿寫成檔案 memory/briefs/YYYY-MM-DD_charizard.md
+  （同日第二輪加 _vN suffix，避免覆蓋已轉存的同名檔），再 sessions_send 一行指標。
+  → 本 pipeline 開跑後先讀 memory/briefs/ 的最新 charizard 稿，不必等 session 位回。
+- **另一個待改善點**：本 pipeline 一個 turn 跑 37 分鐘（08:00-08:37）→ 中間任何 sessions_send 都只能排队。
+  若要讓 sub-agent 的稿在主情報之前併入，要在開跑前就把 brief 檔案路徑告護 sub-agent，而不是事後 sessions_send。
+
