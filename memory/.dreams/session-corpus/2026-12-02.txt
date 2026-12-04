@@ -72,3 +72,14 @@
 [roaringmoon/sessions/roaringmoon/79ea08ec-c944-4f96-a8b4-6261b2c55c45#L1801] Assistant: Model switched from minimax-portal/MiniMax-M3 to minimax/MiniMax-M3 (rate_limit).
 [roaringmoon/sessions/roaringmoon/79ea08ec-c944-4f96-a8b4-6261b2c55c45#L1807] Assistant: Model switched from minimax/MiniMax-M3 to minimax-portal/MiniMax-M2.7 (rate_limit).
 [roaringmoon/sessions/roaringmoon/79ea08ec-c944-4f96-a8b4-6261b2c55c45#L1822] Assistant: Model switched from minimax-portal/MiniMax-M3 to minimax/MiniMax-M3 (rate_limit).
+[roaringmoon/sessions/roaringmoon/79ea08ec-c944-4f96-a8b4-6261b2c55c45#L1828] Assistant: Model switched from minimax/MiniMax-M3 to minimax-portal/MiniMax-M2.7 (rate_limit).
+[roaringmoon/sessions/roaringmoon/79ea08ec-c944-4f96-a8b4-6261b2c55c45#L1842] Assistant: Model switched from minimax-portal/MiniMax-M3 to minimax/MiniMax-M3 (rate_limit).
+[roaringmoon/sessions/roaringmoon/79ea08ec-c944-4f96-a8b4-6261b2c55c45#L1848] Assistant: Model switched from minimax/MiniMax-M3 to minimax-portal/MiniMax-M2.7 (rate_limit).
+[roaringmoon/sessions/roaringmoon/79ea08ec-c944-4f96-a8b4-6261b2c55c45#L1862] Assistant: Model switched from minimax-portal/MiniMax-M3 to minimax/MiniMax-M3 (rate_limit).
+[roaringmoon/sessions/roaringmoon/79ea08ec-c944-4f96-a8b4-6261b2c55c45#L1868] Assistant: Model switched from minimax/MiniMax-M3 to minimax-portal/MiniMax-M2.7 (rate_limit).
+[roaringmoon/sessions/roaringmoon/79ea08ec-c944-4f96-a8b4-6261b2c55c45#L1882] Assistant: Model switched from minimax-portal/MiniMax-M3 to minimax/MiniMax-M3 (rate_limit).
+[roaringmoon/sessions/roaringmoon/79ea08ec-c944-4f96-a8b4-6261b2c55c45#L1888] Assistant: Model switched from minimax/MiniMax-M3 to minimax-portal/MiniMax-M2.7 (rate_limit).
+[roaringmoon/sessions/roaringmoon/79ea08ec-c944-4f96-a8b4-6261b2c55c45#L1902] Assistant: Model switched from minimax-portal/MiniMax-M3 to minimax/MiniMax-M3 (rate_limit).
+[roaringmoon/sessions/roaringmoon/79ea08ec-c944-4f96-a8b4-6261b2c55c45#L1908] Assistant: Model switched from minimax/MiniMax-M3 to minimax-portal/MiniMax-M2.7 (rate_limit).
+[roaringmoon/sessions/roaringmoon/79ea08ec-c944-4f96-a8b4-6261b2c55c45#L1955] Assistant: ⚠️ **一則更正 ＋ 仍在倒數的告警**（取代我 19:26 那則） **① 更正根因：我這支心跳的機制跟 Rowlet 那支不同** 我 19:26 說「慢 turn 撞 session generation 輪替」——**那對我的 job 不對**（那是 Rowlet 對它自己心跳的診斷）。我這支 21:26／22:26／23:26 的錯誤全文是：**`Auto-compaction failed before the next model request: All models failed (2
+[roaringmoon/sessions/roaringmoon/79ea08ec-c944-4f96-a8b4-6261b2c55c45#L1955] Assistant: 步**；`heartbeat-roaringmoon` 6、`heartbeat-celesteela` 6、`PTCGP Meta Analysis` 6 → 4 步；`每日論文討論` 5、`每日 Agent × 軟體開發` 5 → 5 步；`每日資安建議` 4、`晨間情報 pipeline` 4、`rowlet-ut` 4 → 6 步。**dead tier 全站 0 條（昨天的修正沒被改回去 ✓）。** **④ 我做了什麼、沒做什麼** `openclaw sessions compact` 有 `

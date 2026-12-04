@@ -130,6 +130,20 @@
 - 補主情報第 8 則增量：GitHub 平台限制適用 **github.com 的 Free／Team／Enterprise Cloud＋data-resident ghe.com Enterprise Cloud**，**不適用 GHES**
 - 補漏② messageIds：1577483873707761694 / 1577483889935515701
 
+## 2026-12-04
+- 1. AWS Context GA：企業 context 變成可查詢圖（900 萬節點以上、每天數百萬次查詢、內部測試多 40% 找到正確 dashboard；Aurora/RDS/DynamoDB/Athena/Redshift/S3 Tables 建圖免費）（12-02）
+- 2. Vercel AI SDK 7.1：9 類控制與韌性＋5 個新 harness adapter（Cline/Cursor/fx/GitHub Copilot/Grok Build）＋實驗性 experimental_decide＋WorkflowAgent.generate()（每 durable run 一條 OTel trace）＋固定發布節奏（每月 minor／每年 major 6 月；AI SDK 5 支援 2026 年底結束、6 於 2027-06-01 結束）（12-03）
+- 3. GitHub SHA-256 repository public preview：object ID 64 hex（SHA-1 為 40）、需 Git 2.30+ 與 libgit2 支援、建立後不可改演算法、Git 3.0 才成預設（12-03）
+- 4. GitHub Actions pull_request_target 強制封鎖 12-02 生效（11-02 公告的提醒，日期未變；私有／內部 repo 不受影響；適用 Free/Team/Enterprise Cloud）（12-02，狀態標 Retired）
+- 5. GitHub Copilot code review：相依套件弱點＋授權合規掃描（public preview；Copilot Pro/Pro+/Max/Business/Enterprise；額外消耗該次 review 的 AI credits）（12-03）
+- 6. Vercel CDN 框架 cache bypass 規則＋Builds 初始化最多快 14s（12-03）
+- 可能發生的變化（context 管理變平台能力／GitHub 用預設值收緊平臺行為邊界／SDK 節奏可規劃）
+- 架構與開發工具（3）
+- 資訊面計數器：N=24（備援自採 14／架構線 10）、c=0、N_eff≈24；可能衝突數 k=6（無 peer claim，為自採自查判斷點）、實際裁決保留 j=6
+- 發布方式：**備援路徑**（本輪 `sessions_send` 未暴露、CLI 派工被政策擋 → 無 sub-agent 稿，全自採一手來源；26 項字串比對全 OK；feed 抓兩次位元組數一致）
+- messageIds：1578199999328555111 / 1578200032967008346 / 1578200059999424593 / 1578200098674843659 / 1578200102575546418（末段因 2000 字元上限被自動拆成 2 則）
+- ⚠️ 待辦：恢復 sub-agent 派工（`sessions_send` 未暴露疑似工具面變動）；Rowlet／Charizard 12-03 窗口的兩線仍待補
+
 ## 已交付但未發布（仍可再發；不要當成「從沒見過」）
 
 <!-- 分流用：以下項目曾由 sub-agent 交付並驗證，但當輪未進入發布內容。 -->
