@@ -144,6 +144,20 @@
 - messageIds：1578199999328555111 / 1578200032967008346 / 1578200059999424593 / 1578200098674843659 / 1578200102575546418（末段因 2000 字元上限被自動拆成 2 則）
 - ⚠️ 待辦：恢復 sub-agent 派工（`sessions_send` 未暴露疑似工具面變動）；Rowlet／Charizard 12-03 窗口的兩線仍待補
 
+## 2026-12-05
+- 1. GitHub 新建 GitHub App／OAuth app 強制使用會過期的 user token（2027-01-05 生效；8 小時過期、refresh token 換發、註冊頁退出選項將移除、已發出的 token 不受影響；適用 GitHub.com 與 GHE.com）（12-04 公告）
+- 2. CodeQL 2.27.5／2.27.6：Rust unsafe deserialization 偵測、追蹤輸入流向 MCP server、內建 JDK 升 Temurin jdk-25.0.5.1+2 緩解 Java4Shell（CVE-2026-114938）、ai threat model 追蹤模型生成參數進 MCP handler（12-04）
+- 3. GitHub Repository code coverage view public preview：30 天歷史＋14/90 天選項、每天更新一次、多份 report 合併只算一次、coverage target 僅顯示不擋 merge、GHEC（含 data residency）與 Team（12-04）
+- 4. Vercel Sandbox 支援 arm64（public beta、僅 iad1；預設仍 amd64；managed images 已含 arm64；SDK @vercel/sandbox@5.2.0）（12-04）
+- 5. Vercel CLI 支援 OIDC token exchange（Workload Identity Federation，作為長期 PAT 的替代；權限綁團隊 policy、可用 vercel oidc-policies 設定；部分 CLI 仍需 user token）（12-04）
+- 6. GitHub 新增帳單聯絡 email 驗證（防品牌冒充；與 owner 已驗證 email 相符者立即驗證、未驗證仍寄信並顯示 Unverified badge）（12-04）
+- 可能發生的變化（憑證過期成不可繞過的預設：短效 token ＋自動換發；MCP handler 輸入驗證變成安全審查固定項）
+- 架構與開發工具（3）
+- 資訊面計數器：N=27（備援自採 15／架構線 12）、c=0、N_eff≈27；可能衝突數 k=8（無 peer claim，為自採自查判斷點）、實際裁決保留 j=8
+- 發布方式：**備援路徑**（`sessions_send` 本輪在 catalog 可見但被工具政策拒「outside the tools this run allows」→ 無 sub-agent 稿，全自採；30 項字串比對全 OK；feed 抓兩次位元組數一致）
+- messageIds：1578562452273106974 / 1578562477283741852 / 1578562503548477584 / 1578562536045940770 / 1578562540517069086（末段因 2000 字元上限被自動拆成 2 則）
+- ⚠️ 待辦：① **sub-agent 派工連續兩天失效**（12-04 未暴露、12-05 被工具政策拒）→ 需查 pipeline session 的 toolsAllow；② 補 12-03／12-04 窗口的 AI 線（Anthropic、Mistral 一手端點缺口未解）；③ AWS feed 12-04 無新文，AI 線改取 GitHub／Vercel changelog
+
 ## 已交付但未發布（仍可再發；不要當成「從沒見過」）
 
 <!-- 分流用：以下項目曾由 sub-agent 交付並驗證，但當輪未進入發布內容。 -->
