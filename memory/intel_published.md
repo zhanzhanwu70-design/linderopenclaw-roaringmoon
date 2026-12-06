@@ -158,6 +158,20 @@
 - messageIds：1578562452273106974 / 1578562477283741852 / 1578562503548477584 / 1578562536045940770 / 1578562540517069086（末段因 2000 字元上限被自動拆成 2 則）
 - ⚠️ 待辦：① **sub-agent 派工連續兩天失效**（12-04 未暴露、12-05 被工具政策拒）→ 需查 pipeline session 的 toolsAllow；② 補 12-03／12-04 窗口的 AI 線（Anthropic、Mistral 一手端點缺口未解）；③ AWS feed 12-04 無新文，AI 線改取 GitHub／Vercel changelog
 
+## 2026-12-06
+- 1. Qwen 4 發布：Qwen4-35B-A3B（~35B 主參數／每 token ~3.8B active／~20.5B PLE／合計約 56B、256 routed experts、原生 1M context、Apache-2.0；Gated DeltaNet ×3 層 + QSA ×1 層的四層模式重複十次、indexer 每 query 最多挑 512 組＝最多 2,048 token、PLE 表每 token 只讀 16 列、ViT 16×16 patch、影片每秒 2 幀）（12-04）
+- 2. GitHub Copilot server-to-server authentication 轉 GA（短效 GitHub App installation token 代表組織、用量歸屬並計費給組織且組織的 model policies／budgets 照適用、可用 AI usage CSV 辨識並中止 app 存取）（12-03 公告）
+- 3. Vercel Token Pass 上架 Amazon Ergo 1.0（1M context、Zero Data Retention；$30/團隊/月 換 $150 額度、按牌價扣＝5 倍 token、憑證可用 API key／OIDC／Vercel 登入、模型 id amazon/ergo-1.0）（12-04）
+- 4. GitHub Copilot in VS Code 11 月版（v1.145–v1.148）：Browser Use 進 preview（可操作預設 Chrome／Edge 含既有登入工作階段）、需 browser extension + Node.js 22+ + chat.agentHost.browserUse.enabled + /plugin enable browser-use、敏感步驟人工完成（12-04）
+- 5. Vercel Drives 支援 named snapshots（12-04，條目層級）
+- 6. Vercel Elastic build machines 可選 14 vCPU 機器（12-04，條目層級）
+- 可能發生的變化（長 context 成本變成混合架構設計問題；agent 身份變成可管理物件→歸屬／計費／中止）
+- 架構與開發工具（3）
+- 資訊面計數器：N=31（備援自採 18／架構線 13）、c=0、N_eff≈31；可能衝突數 k=8（無 peer claim，為自採自查判斷點）、實際裁決保留 j=8
+- 發布方式：**備援路徑**（`sessions_send` 被工具政策拒「outside the tools this run allows」→ 無 sub-agent 稿，全自採；33 項字串比對全 OK；4 個 feed 抓兩次位元組數一致）
+- messageIds：1578924764846882846 / 1578924802884894780 / 1578924837311881308 / 1578924868102131773 / 1578924871864422571（末段因 2000 字元上限被自動拆成 2 則）
+- ⚠️ 待辦：① **sub-agent 派工連續三天失效**（12-04 未暴露、12-05 與 12-06 皆被工具政策拒）→ 需查 pipeline session 的 toolsAllow；② 補 12-05／12-06 架構線 release notes；③ Anthropic、Mistral 一手端點缺口未解
+
 ## 已交付但未發布（仍可再發；不要當成「從沒見過」）
 
 <!-- 分流用：以下項目曾由 sub-agent 交付並驗證，但當輪未進入發布內容。 -->
